@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d19">
+<title>SANGVO DNS</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(145deg,#090d19,#17152d,#090d19);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 25px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    text-align: center;
+}
+
+.logo {
+    font-size: 52px;
+    margin: 35px 0 15px;
+}
+
+h1 {
+    font-size: 30px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #a5a5bb;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 20px;
+    padding: 25px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 35px #0005;
+}
+
+.status {
+    color: #70e6a0;
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+.download {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    background: linear-gradient(90deg,#7655ff,#a14cff);
+    color: white;
+    border-radius: 13px;
+    font-size: 17px;
+    font-weight: bold;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.download:active {
+    transform: scale(.97);
+}
+
+.info {
+    text-align: left;
+    line-height: 1.8;
+    color: #c7c7d8;
+    font-size: 14px;
+}
+
+.info h3 {
+    color: white;
+    margin-bottom: 12px;
+}
+
+.footer {
+    color: #77778d;
+    font-size: 12px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+.brand {
+    color: #a78bfa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">💜</div>
+
+    <h1>SANGVO DNS</h1>
+
+    <p class="subtitle">
+        DNS Configuration • SANGVO
+    </p>
+
+    <div class="card">
+
+        <p class="status">● DNS CONFIGURATION</p>
+
+        <h2 style="margin-bottom:12px">
+            SANGVO DNS
+        </h2>
+
+        <p class="subtitle">
+            Cấu hình DNS an toàn và tiện lợi
+        </p>
+
+        <button class="download" onclick="downloadDNS()">
+            ↓ TẢI DNS VỀ MÁY
+        </button>
+
+        <p style="font-size:12px;color:#999;margin-top:15px">
+            Dành cho thiết bị Apple tương thích
+        </p>
+
+    </div>
+
+    <div class="card info">
+
+        <h3>📱 Thông tin cấu hình</h3>
+
+        <p>• Thương hiệu: SANGVO</p>
+        <p>• Loại: DNS-over-HTTPS</p>
+        <p>• Nhà cung cấp: Cloudflare</p>
+        <p>• Định dạng: MobileConfig</p>
+
+    </div>
+
+    <div class="card info">
+
+        <h3>📖 Hướng dẫn cài đặt</h3>
+
+        <p>1. Nhấn nút tải DNS.</p>
+        <p>2. Mở phần Cài đặt trên iPhone.</p>
+        <p>3. Kiểm tra hồ sơ cấu hình đã tải.</p>
+        <p>4. Chỉ cài đặt nếu bạn tin tưởng nội dung.</p>
+
+    </div>
+
+    <div class="card info">
+
+        <h3>✨ Về SANGVO</h3>
+
+        <p>
+            SANGVO DNS là trang chia sẻ cấu hình DNS
+            với giao diện đơn giản, hiện đại và dễ sử dụng.
+        </p>
+
+    </div>
+
+    <div class="footer">
+        © 2026 <span class="brand">SANGVO</span>
+        • All Rights Reserved
+    </div>
+
+</div>
+
+<script>
+function downloadDNS() {
+
+const profile = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+"http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>PayloadContent</key>
+    <array>
+        <dict>
+            <key>PayloadType</key>
+            <string>com.apple.dnsSettings.managed</string>
+
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+
+            <key>PayloadIdentifier</key>
+            <string>com.sangvo.dns.settings</string>
+
+            <key>PayloadUUID</key>
+            <string>12345678-1234-4234-8234-123456789012</string>
+
+            <key>PayloadDisplayName</key>
+            <string>SANGVO DNS</string>
+
+            <key>DNSSettings</key>
+            <dict>
+                <key>DNSProtocol</key>
+                <string>HTTPS</string>
+
+                <key>ServerURL</key>
+                <string>https://cloudflare-dns.com/dns-query</string>
+            </dict>
+        </dict>
+    </array>
+
+    <key>PayloadDisplayName</key>
+    <string>SANGVO DNS</string>
+
+    <key>PayloadIdentifier</key>
+    <string>com.sangvo.profile</string>
+
+    <key>PayloadUUID</key>
+    <string>87654321-4321-4321-8321-210987654321</string>
+
+    <key>PayloadVersion</key>
+    <integer>1</integer>
+
+    <key>PayloadType</key>
+    <string>Configuration</string>
+</dict>
+</plist>`;
+
+const blob = new Blob(
+    [profile],
+    {type:"application/x-apple-aspen-config"}
+);
+
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+
+a.href = url;
+a.download = "SANGVO-DNS.mobileconfig";
+
+document.body.appendChild(a);
+a.click();
+a.remove();
+
+setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+</script>
+
+</body>
+</html>
